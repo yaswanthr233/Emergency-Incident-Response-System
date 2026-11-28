@@ -1,22 +1,25 @@
 
 package com.klu.repository;
 
-import org.springframework.data.jpa.repository.JpaRepository;
-<<<<<<< HEAD
-import com.klu.entity.Notification;
 import java.util.List;
 import java.util.Optional;
 
-public interface NotificationRepository
-        extends JpaRepository<Notification, Long> {
-    List<Notification> findByRecipientIgnoreCase(String recipient);
-    List<Notification> findByStatusIgnoreCase(String status);
-    Optional<Notification> findFirstByResponseIdAndRecipientIgnoreCase(Long responseId, String recipient);
-}
-=======
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
 import com.klu.entity.Notification;
 
+@Repository
 public interface NotificationRepository
         extends JpaRepository<Notification, Long> {
+
+    // Find notifications for a specific recipient
+    List<Notification> findByRecipientIgnoreCase(String recipient);
+
+    // Find notifications by status
+    List<Notification> findByStatusIgnoreCase(String status);
+
+    // Find notification by response ID and recipient
+    Optional<Notification> findFirstByResponseIdAndRecipientIgnoreCase(
+            Long responseId, String recipient);
 }
->>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d

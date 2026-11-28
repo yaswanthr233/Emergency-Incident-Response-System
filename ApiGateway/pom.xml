@@ -39,15 +39,12 @@
             <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
         </dependency>
 
-<<<<<<< HEAD
         <!-- Spring Cloud LoadBalancer -->
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-loadbalancer</artifactId>
         </dependency>
 
-=======
->>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
         <!-- JWT API -->
         <dependency>
             <groupId>io.jsonwebtoken</groupId>

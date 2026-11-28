@@ -38,7 +38,6 @@ public class LocationService {
     }
 
     // Get locations by incident ID
-<<<<<<< HEAD
     public List<Location> getLocationsByIncidentId(Long incidentId) {
         return locationRepository.findByIncidentId(incidentId);
     }
@@ -59,14 +58,5 @@ public class LocationService {
         if (!locationRepository.existsById(id)) return false;
         locationRepository.deleteById(id);
         return true;
-=======
-    public List<Location> getLocationsByIncidentId(Long incidentId) {
-        return locationRepository.findByIncidentId(incidentId);
-    }
-
-    // Delete location by ID
-    public void deleteLocation(Long id) {
-        locationRepository.deleteById(id);
->>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
     }
 }

@@ -3,45 +3,33 @@ package com.klu.controller;
 
 import java.util.List;
 
-<<<<<<< HEAD
-=======
-import org.springframework.beans.factory.annotation.Autowired;
->>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.klu.entity.Resource;
-<<<<<<< HEAD
 import com.klu.service.ResourceService;
+
 import jakarta.validation.Valid;
-=======
-import com.klu.service.ResourceService;
->>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
 
 @RestController
 @RequestMapping("/resources")
 public class ResourceController {
 
-<<<<<<< HEAD
     private final ResourceService resourceService;
-    public ResourceController(ResourceService resourceService) { this.resourceService = resourceService; }
+
+    public ResourceController(ResourceService resourceService) {
+        this.resourceService = resourceService;
+    }
 
     // Add a new resource
     @PostMapping
-    public ResponseEntity<Resource> createResource(@Valid @RequestBody Resource resource) {
-=======
-    @Autowired
-    private ResourceService resourceService;
+    public ResponseEntity<Resource> createResource(
+            @Valid @RequestBody Resource resource) {
 
-    // Add a new resource
-    @PostMapping
-    public ResponseEntity<Resource> createResource(@RequestBody Resource resource) {
->>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
         return new ResponseEntity<>(
-            resourceService.createResource(resource),
-            HttpStatus.CREATED
-        );
+                resourceService.createResource(resource),
+                HttpStatus.CREATED);
     }
 
     // Get all resources
@@ -62,11 +50,8 @@ public class ResourceController {
     @PutMapping("/{id}")
     public ResponseEntity<Resource> updateResource(
             @PathVariable Long id,
-<<<<<<< HEAD
             @Valid @RequestBody Resource resource) {
-=======
-            @RequestBody Resource resource) {
->>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
+
         return resourceService.updateResource(id, resource)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -74,33 +59,31 @@ public class ResourceController {
 
     // Delete a resource
     @DeleteMapping("/{id}")
-<<<<<<< HEAD
     public ResponseEntity<Void> deleteResource(@PathVariable Long id) {
-=======
-    public ResponseEntity<Void> deleteResource(@PathVariable Long id) {
->>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
+
         if (resourceService.getResourceById(id).isEmpty()) {
             return ResponseEntity.notFound().build();
         }
 
         resourceService.deleteResource(id);
         return ResponseEntity.noContent().build();
-<<<<<<< HEAD
     }
 
-    // Used by Response Service after it has validated an emergency assignment.
+    // Allocate a resource
     @PutMapping("/{id}/allocate")
     public ResponseEntity<Resource> allocateResource(@PathVariable Long id) {
-        return resourceService.allocateResource(id).map(ResponseEntity::ok)
+
+        return resourceService.allocateResource(id)
+                .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.status(HttpStatus.CONFLICT).build());
     }
 
+    // Release a resource
     @PutMapping("/{id}/release")
     public ResponseEntity<Resource> releaseResource(@PathVariable Long id) {
-        return resourceService.releaseResource(id).map(ResponseEntity::ok)
+
+        return resourceService.releaseResource(id)
+                .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
-=======
-    }
->>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
 }

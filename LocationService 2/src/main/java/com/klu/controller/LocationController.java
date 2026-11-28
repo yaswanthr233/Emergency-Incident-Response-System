@@ -3,12 +3,8 @@ import com.klu.entity.Location;
 import com.klu.service.LocationService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-<<<<<<< HEAD
 import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
-=======
-import org.springframework.web.bind.annotation.*;
->>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
 
 import java.util.List;
 
@@ -25,11 +21,7 @@ public class LocationController {
     // Create a location record
     @PostMapping
     public ResponseEntity<Location> createLocation(
-<<<<<<< HEAD
             @Valid @RequestBody Location location) {
-=======
-            @RequestBody Location location) {
->>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(locationService.saveLocation(location));
     }
@@ -58,7 +50,6 @@ public class LocationController {
 
     // Get locations by incident ID
     @GetMapping("/incident/{incidentId}")
-<<<<<<< HEAD
     public List<Location> getLocationsByIncidentId(
             @PathVariable Long incidentId) {
         return locationService.getLocationsByIncidentId(incidentId);
@@ -70,23 +61,12 @@ public class LocationController {
         return locationService.updateLocation(id, location)
                 .map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
-=======
-    public List<Location> getLocationsByIncidentId(
-            @PathVariable Long incidentId) {
-        return locationService.getLocationsByIncidentId(incidentId);
-    }
->>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
 
     // Delete a location record
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteLocation(
             @PathVariable Long id) {
-<<<<<<< HEAD
         return locationService.deleteLocation(id)
                 ? ResponseEntity.noContent().build() : ResponseEntity.notFound().build();
-=======
-        locationService.deleteLocation(id);
-        return ResponseEntity.noContent().build();
->>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
     }
 }

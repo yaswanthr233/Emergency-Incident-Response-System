@@ -6,12 +6,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.klu.entity.Response;
-<<<<<<< HEAD
 import com.klu.service.ResponseService;
 import jakarta.validation.Valid;
-=======
-import com.klu.service.ResponseService;
->>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
 
 @RestController
 @RequestMapping("/responses")
@@ -25,11 +21,7 @@ public class ResponseController {
 
     @PostMapping
     public ResponseEntity<Response> createResponse(
-<<<<<<< HEAD
             @Valid @RequestBody Response response) {
-=======
-            @RequestBody Response response) {
->>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(service.createResponse(response));
     }
@@ -54,11 +46,7 @@ public class ResponseController {
     @PutMapping("/{id}")
     public ResponseEntity<Response> updateResponse(
             @PathVariable Long id,
-<<<<<<< HEAD
             @Valid @RequestBody Response response) {
-=======
-            @RequestBody Response response) {
->>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
         Response updated = service.updateResponse(id, response);
 
         if (updated == null) {
@@ -74,8 +62,4 @@ public class ResponseController {
         service.deleteResponse(id);
         return ResponseEntity.noContent().build();
     }
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d

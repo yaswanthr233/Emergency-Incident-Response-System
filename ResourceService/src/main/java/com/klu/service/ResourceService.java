@@ -4,13 +4,8 @@ package com.klu.service;
 import java.util.List;
 import java.util.Optional;
 
-<<<<<<< HEAD
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-=======
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
->>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
 
 import com.klu.entity.Resource;
 import com.klu.repository.ResourceRepository;
@@ -18,20 +13,12 @@ import com.klu.repository.ResourceRepository;
 @Service
 public class ResourceService {
 
-<<<<<<< HEAD
     private final ResourceRepository resourceRepository;
     public ResourceService(ResourceRepository resourceRepository) { this.resourceRepository = resourceRepository; }
 
     // Add a new resource
     public Resource createResource(Resource resource) {
         validateResource(resource);
-=======
-    @Autowired
-    private ResourceRepository resourceRepository;
-
-    // Add a new resource
-    public Resource createResource(Resource resource) {
->>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
         if (resource.getStatus() == null || resource.getStatus().isBlank()) {
             resource.setStatus("AVAILABLE");
         }
@@ -49,12 +36,8 @@ public class ResourceService {
     }
 
     // Update resource details
-<<<<<<< HEAD
     public Optional<Resource> updateResource(Long id, Resource updatedResource) {
         validateResource(updatedResource);
-=======
-    public Optional<Resource> updateResource(Long id, Resource updatedResource) {
->>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
         return resourceRepository.findById(id).map(resource -> {
             resource.setName(updatedResource.getName());
             resource.setType(updatedResource.getType());
@@ -66,7 +49,6 @@ public class ResourceService {
     }
 
     // Delete a resource
-<<<<<<< HEAD
     public void deleteResource(Long id) {
         resourceRepository.deleteById(id);
     }
@@ -104,9 +86,3 @@ public class ResourceService {
         }
     }
 }
-=======
-    public void deleteResource(Long id) {
-        resourceRepository.deleteById(id);
-    }
-}
->>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d

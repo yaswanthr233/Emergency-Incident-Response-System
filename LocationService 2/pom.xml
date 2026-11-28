@@ -29,13 +29,11 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
-<<<<<<< HEAD
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
-=======
->>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
+
 
         <!-- Spring Security + JWT Bearer-token validation -->
         <dependency>
