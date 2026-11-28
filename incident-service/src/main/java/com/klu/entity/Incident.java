@@ -2,9 +2,13 @@ package com.klu.entity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+<<<<<<< HEAD
 import jakarta.persistence.Id;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+=======
+import jakarta.persistence.Id;
+>>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
 
 @Entity
 public class Incident {
@@ -13,11 +17,19 @@ public class Incident {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+<<<<<<< HEAD
     @NotBlank @Size(max = 200) private String title;
     @NotBlank @Size(max = 100) private String type;
     @NotBlank @Size(max = 300) private String location;
     @NotBlank @Size(max = 50) private String severity;
     @NotBlank @Size(max = 4000) private String description;
+=======
+    private String title;
+    private String type;
+    private String location;
+    private String severity;
+    private String description;
+>>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
     private String status;
 
     public Incident() {

@@ -1,6 +1,7 @@
 
 package com.klu.service;
 
+<<<<<<< HEAD
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Locale;
@@ -9,11 +10,16 @@ import org.springframework.stereotype.Service;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.beans.factory.annotation.Value;
+=======
+import java.util.List;
+import org.springframework.stereotype.Service;
+>>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
 
 import com.klu.entity.Notification;
 import com.klu.repository.NotificationRepository;
 
 @Service
+<<<<<<< HEAD
 public class NotificationService {
     private static final Pattern EMAIL = Pattern.compile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
 
@@ -35,6 +41,19 @@ public class NotificationService {
     public Notification createNotification(Notification notification) {
         Notification saved = repository.save(notification);
         return deliver(saved);
+=======
+public class NotificationService {
+
+    private final NotificationRepository repository;
+
+    public NotificationService(NotificationRepository repository) {
+        this.repository = repository;
+    }
+
+    // Create a notification
+    public Notification createNotification(Notification notification) {
+        return repository.save(notification);
+>>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
     }
 
     // Get all notifications
@@ -48,21 +67,31 @@ public class NotificationService {
     }
 
     // Update a notification
+<<<<<<< HEAD
     public Notification updateNotification(Long id, Notification notification) {
+=======
+    public Notification updateNotification(Long id, Notification notification) {
+>>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
         Notification existing = repository.findById(id).orElse(null);
 
         if (existing == null) {
             return null;
         }
 
+<<<<<<< HEAD
         existing.setIncidentId(notification.getIncidentId());
         existing.setResponseId(notification.getResponseId());
         existing.setMessage(notification.getMessage());
         existing.setSubject(notification.getSubject());
+=======
+        existing.setIncidentId(notification.getIncidentId());
+        existing.setMessage(notification.getMessage());
+>>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
         existing.setRecipient(notification.getRecipient());
         existing.setType(notification.getType());
         existing.setStatus(notification.getStatus());
 
+<<<<<<< HEAD
         return repository.save(existing);
     }
 
@@ -137,6 +166,10 @@ public class NotificationService {
         }
         return normalized;
     }
+=======
+        return repository.save(existing);
+    }
+>>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
 
     // Delete a notification
     public boolean deleteNotification(Long id) {

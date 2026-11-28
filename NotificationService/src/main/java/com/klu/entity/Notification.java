@@ -8,8 +8,12 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
+<<<<<<< HEAD
 import jakarta.persistence.Table;
 import jakarta.persistence.Column;
+=======
+import jakarta.persistence.Table;
+>>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
 
 @Entity
 @Table(name = "notifications")
@@ -19,6 +23,7 @@ public class Notification {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+<<<<<<< HEAD
     private Long incidentId;
 
     private Long responseId;
@@ -30,6 +35,11 @@ public class Notification {
 
     @Column(length = 2000)
     private String errorMessage;
+=======
+    private Long incidentId;
+
+    private String message;
+>>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
 
     private String recipient;
 
@@ -37,11 +47,15 @@ public class Notification {
 
     private String status;
 
+<<<<<<< HEAD
     private LocalDateTime createdAt;
 
     private LocalDateTime sentAt;
 
     private Integer retryCount = 0;
+=======
+    private LocalDateTime createdAt;
+>>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
 
     public Notification() {
     }
@@ -68,17 +82,24 @@ public class Notification {
         return incidentId;
     }
 
+<<<<<<< HEAD
     public void setIncidentId(Long incidentId) {
         this.incidentId = incidentId;
     }
 
     public Long getResponseId() { return responseId; }
     public void setResponseId(Long responseId) { this.responseId = responseId; }
+=======
+    public void setIncidentId(Long incidentId) {
+        this.incidentId = incidentId;
+    }
+>>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
 
     public String getMessage() {
         return message;
     }
 
+<<<<<<< HEAD
     public void setMessage(String message) {
         this.message = message;
     }
@@ -86,6 +107,11 @@ public class Notification {
     public void setSubject(String subject) { this.subject = subject; }
     public String getErrorMessage() { return errorMessage; }
     public void setErrorMessage(String errorMessage) { this.errorMessage = errorMessage; }
+=======
+    public void setMessage(String message) {
+        this.message = message;
+    }
+>>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
 
     public String getRecipient() {
         return recipient;
@@ -115,6 +141,7 @@ public class Notification {
         return createdAt;
     }
 
+<<<<<<< HEAD
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
     }
@@ -123,3 +150,9 @@ public class Notification {
     public Integer getRetryCount() { return retryCount; }
     public void setRetryCount(Integer retryCount) { this.retryCount = retryCount; }
 }
+=======
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+}
+>>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d

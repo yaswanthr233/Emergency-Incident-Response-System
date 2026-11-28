@@ -4,18 +4,27 @@ package com.klu.controller;
 import java.util.List;
 import java.util.Map;
 
+<<<<<<< HEAD
+=======
+import org.springframework.beans.factory.annotation.Autowired;
+>>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.klu.entity.Incident;
+<<<<<<< HEAD
 import com.klu.service.IncidentService;
 import jakarta.validation.Valid;
+=======
+import com.klu.service.IncidentService;
+>>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
 
 @RestController
 @RequestMapping("/incidents")
 public class IncidentController {
 
+<<<<<<< HEAD
     private final IncidentService incidentService;
     public IncidentController(IncidentService incidentService) { this.incidentService = incidentService; }
 
@@ -31,6 +40,17 @@ public class IncidentController {
         return incidentService.updateIncident(id, incident).map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
+=======
+    @Autowired
+    private IncidentService incidentService;
+
+    // Create a new incident
+    @PostMapping
+    public ResponseEntity<Incident> createIncident(@RequestBody Incident incident) {
+        Incident savedIncident = incidentService.createIncident(incident);
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedIncident);
+    }
+>>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
 
     // Get all incidents
     @GetMapping
@@ -66,7 +86,12 @@ public class IncidentController {
     // Delete incident
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteIncident(@PathVariable Long id) {
+<<<<<<< HEAD
         return incidentService.deleteIncident(id) ? ResponseEntity.noContent().build()
                 : ResponseEntity.notFound().build();
+=======
+        incidentService.deleteIncident(id);
+        return ResponseEntity.noContent().build();
+>>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
     }
 }

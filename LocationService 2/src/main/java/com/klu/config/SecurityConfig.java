@@ -6,9 +6,12 @@ import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
+<<<<<<< HEAD
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import java.util.List;
+=======
+>>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
 
 @Configuration
 public class SecurityConfig {
@@ -20,6 +23,7 @@ public class SecurityConfig {
             .sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
+<<<<<<< HEAD
                 .requestMatchers(org.springframework.http.HttpMethod.POST, "/locations/**").hasRole("ADMIN")
                 .requestMatchers(org.springframework.http.HttpMethod.PUT, "/locations/**").hasRole("ADMIN")
                 .requestMatchers(org.springframework.http.HttpMethod.DELETE, "/locations/**").hasRole("ADMIN")
@@ -38,4 +42,11 @@ public class SecurityConfig {
         });
         return converter;
     }
+=======
+                .anyRequest().authenticated())
+            .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()));
+
+        return http.build();
+    }
+>>>>>>> 0483c3596cb34dec881b31f57e2c367c76dd026d
 }
