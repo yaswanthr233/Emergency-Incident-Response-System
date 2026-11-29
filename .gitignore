@@ -23,3 +23,11 @@ target/
 .env.*.local
 *.log
 logs/
+.env
+*.env
+# Terraform generated files
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log

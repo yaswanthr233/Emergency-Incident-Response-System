@@ -1,0 +1,156 @@
+
+services:
+
+  eureka-server:
+    image: eureka-server:1.0
+    container_name: eureka-docker
+    ports:
+      - "8762:8761"
+    networks:
+      - aegis-network
+
+  api-gateway:
+    image: api-gateway:1.0
+    container_name: api-gateway-docker
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      EUREKA_URL: "http://eureka-docker:8761/eureka/"
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      - eureka-server
+    networks:
+      - aegis-network
+
+  incident-service:
+    image: incident-service:1.0
+    container_name: incident-docker
+    ports:
+      - "8082:8081"
+    environment:
+      PORT: "8081"
+      EUREKA_URL: "http://eureka-docker:8761/eureka/"
+      DB_URL: "jdbc:postgresql://host.docker.internal:5432/aegis_incident"
+      DB_USERNAME: postgres
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      - eureka-server
+    networks:
+      - aegis-network
+
+  resource-service:
+    image: resource-service:1.0
+    container_name: resource-docker
+    ports:
+      - "8083:8082"
+    environment:
+      PORT: "8082"
+      EUREKA_URL: "http://eureka-docker:8761/eureka/"
+      DB_URL: "jdbc:postgresql://host.docker.internal:5432/aegis_resource"
+      DB_USERNAME: postgres
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      - eureka-server
+    networks:
+      - aegis-network
+
+  response-service:
+    image: response-service:1.0
+    container_name: response-docker
+    ports:
+      - "8084:8083"
+    environment:
+      PORT: "8083"
+      EUREKA_URL: "http://eureka-docker:8761/eureka/"
+      DB_URL: "jdbc:postgresql://host.docker.internal:5432/aegis_response"
+      DB_USERNAME: postgres
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      - eureka-server
+    networks:
+      - aegis-network
+
+  notification-service:
+    image: notification-service:1.0
+    container_name: notification-docker
+    ports:
+      - "8085:8084"
+    environment:
+      PORT: "8084"
+      EUREKA_URL: "http://eureka-docker:8761/eureka/"
+      DB_URL: "jdbc:postgresql://host.docker.internal:5432/aegis_notification"
+      DB_USERNAME: postgres
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      MAIL_USERNAME: ${MAIL_USERNAME}
+      MAIL_PASSWORD: ${MAIL_PASSWORD}
+      MAIL_FROM: ${MAIL_FROM}
+      MAIL_RECIPIENT: ${MAIL_RECIPIENT}
+    depends_on:
+      - eureka-server
+    networks:
+      - aegis-network
+
+  user-service:
+    image: user-service:1.0
+    container_name: user-docker
+    ports:
+      - "8086:8085"
+    environment:
+      PORT: "8085"
+      EUREKA_URL: "http://eureka-docker:8761/eureka/"
+      DB_URL: "jdbc:postgresql://host.docker.internal:5432/aegis_user"
+      DB_USERNAME: postgres
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      ADMIN_NAME: Admin
+      ADMIN_EMAIL: admin1@email.com
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    depends_on:
+      - eureka-server
+    networks:
+      - aegis-network
+
+  reporting-service:
+    image: reporting-service:1.0
+    container_name: reporting-docker
+    ports:
+      - "8087:8086"
+    environment:
+      PORT: "8086"
+      EUREKA_URL: "http://eureka-docker:8761/eureka/"
+      DB_URL: "jdbc:postgresql://host.docker.internal:5432/reporting_db"
+      DB_USERNAME: postgres
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      INCIDENT_SERVICE_URL: "http://incident-service"
+    depends_on:
+      - eureka-server
+    networks:
+      - aegis-network
+
+  location-service:
+    image: location-service:1.0
+    container_name: location-docker
+    ports:
+      - "8088:8087"
+    environment:
+      PORT: "8087"
+      EUREKA_URL: "http://eureka-docker:8761/eureka/"
+      DB_URL: "jdbc:postgresql://host.docker.internal:5432/aegis_location"
+      DB_USERNAME: postgres
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      - eureka-server
+    networks:
+      - aegis-network
+
+networks:
+  aegis-network:
+    external: true
+    name: aegis-network

@@ -11,17 +11,19 @@ import java.util.Map;
 import java.util.Locale;
 import com.klu.entity.Response;
 import com.klu.repository.ResponseRepository;
-
+import org.springframework.beans.factory.annotation.Qualifier;
 @Service
 public class ResponseService {
 
     private final ResponseRepository repository;
     private final RestClient restClient;
 
-    public ResponseService(ResponseRepository repository, RestClient.Builder loadBalancedRestClientBuilder) {
-        this.repository = repository;
-        this.restClient = loadBalancedRestClientBuilder.build();
-    }
+   public ResponseService(
+        ResponseRepository repository,
+        @Qualifier("loadBalancedRestClientBuilder") RestClient.Builder loadBalancedRestClientBuilder) {
+    this.repository = repository;
+    this.restClient = loadBalancedRestClientBuilder.build();
+}
 
     public Response createResponse(Response response) {
         response.setRecipientEmail(response.getRecipientEmail().trim().toLowerCase(Locale.ROOT));

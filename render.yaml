@@ -1,0 +1,64 @@
+services:
+  - type: web
+    name: aegis-eureka
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerContext: ./eureka-project
+    dockerfilePath: ./eureka-project/Dockerfile
+    healthCheckPath: /
+
+  - type: web
+    name: aegis-incident
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerContext: ./incident-service
+    dockerfilePath: ./incident-service/Dockerfile
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: EUREKA_URL
+        value: https://aegis-eureka.onrender.com/eureka/
+      - key: DB_HOST
+        fromDatabase:
+          name: aegis-incident-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: aegis-incident-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: aegis-incident-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: aegis-incident-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: aegis-incident-db
+          property: password
+      - key: JWT_SECRET
+        sync: false
+
+  - type: web
+    name: aegis-gateway
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerContext: ./ApiGateway
+    dockerfilePath: ./ApiGateway/Dockerfile
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: EUREKA_URL
+        value: https://aegis-eureka.onrender.com/eureka/
+      - key: JWT_SECRET
+        sync: false
+
+databases:
+  - name: aegis-incident-db
+    plan: free
+    region: singapore
+    databaseName: aegis_incident
+    user: aegis_user
