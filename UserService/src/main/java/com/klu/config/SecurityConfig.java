@@ -1,3 +1,4 @@
+
 package com.klu.config;
 
 import java.nio.charset.StandardCharsets;
@@ -37,28 +38,52 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http)
+            throws Exception {
+
         http
             .csrf(csrf -> csrf.disable())
+
             .sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+
             .exceptionHandling(ex -> ex
                 .authenticationEntryPoint((request, response, authException) -> {
                     response.setStatus(HttpStatus.UNAUTHORIZED.value());
                     response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+
                     Map<String, Object> body = new LinkedHashMap<>();
                     body.put("timestamp", Instant.now().toString());
                     body.put("status", HttpStatus.UNAUTHORIZED.value());
                     body.put("error", HttpStatus.UNAUTHORIZED.getReasonPhrase());
-                    body.put("message", "Authentication required: invalid or missing JWT token");
+                    body.put("message",
+                        "Authentication required: invalid or missing JWT token");
                     body.put("path", request.getRequestURI());
+
                     response.getOutputStream().write(
-                            objectMapper.writeValueAsString(body).getBytes(StandardCharsets.UTF_8));
+                        objectMapper.writeValueAsString(body)
+                            .getBytes(StandardCharsets.UTF_8));
                 }))
+
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/auth/signup", "/auth/login", "/auth/register").permitAll()
-                .anyRequest().authenticated())
-            .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+                // Render health checks
+                .requestMatchers("/actuator/health/**").permitAll()
+
+                // Public authentication endpoints
+                .requestMatchers(
+                    "/auth/signup",
+                    "/auth/login",
+                    "/auth/register"
+                ).permitAll()
+
+                // All other endpoints require authentication
+                .anyRequest().authenticated()
+            )
+
+            .addFilterBefore(
+                jwtAuthenticationFilter,
+                UsernamePasswordAuthenticationFilter.class
+            );
 
         return http.build();
     }
