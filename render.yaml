@@ -49,3 +49,29 @@ services:
         value: https://aegis-eureka.onrender.com/eureka/
       - key: JWT_SECRET
         sync: false
+      #user-service
+  - type: web
+    name: aegis-user
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerContext: ./UserService
+    dockerfilePath: ./UserService/Dockerfile
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: EUREKA_URL
+        value: https://aegis-eureka.onrender.com/eureka/
+      - key: DB_HOST
+        value: dpg-dbm6lj88v5cc73dnqglg-a
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_NAME
+        value: student_db_qpx2
+      - key: DB_USERNAME
+        value: student_user
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
