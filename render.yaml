@@ -1,4 +1,6 @@
+
 services:
+  # Eureka Server
   - type: web
     name: aegis-eureka
     runtime: docker
@@ -8,6 +10,7 @@ services:
     dockerfilePath: ./eureka-project/Dockerfile
     healthCheckPath: /
 
+  # Incident Service
   - type: web
     name: aegis-incident
     runtime: docker
@@ -20,28 +23,19 @@ services:
       - key: EUREKA_URL
         value: https://aegis-eureka.onrender.com/eureka/
       - key: DB_HOST
-        fromDatabase:
-          name: aegis-incident-db
-          property: host
+        value: dpg-dbm6lj88v5cc73dnqglg-a
       - key: DB_PORT
-        fromDatabase:
-          name: aegis-incident-db
-          property: port
+        value: "5432"
       - key: DB_NAME
-        fromDatabase:
-          name: aegis-incident-db
-          property: database
+        value: student_db_qpx2
       - key: DB_USERNAME
-        fromDatabase:
-          name: aegis-incident-db
-          property: user
+        value: student_user
       - key: DB_PASSWORD
-        fromDatabase:
-          name: aegis-incident-db
-          property: password
+        sync: false
       - key: JWT_SECRET
         sync: false
 
+  # API Gateway
   - type: web
     name: aegis-gateway
     runtime: docker
@@ -55,10 +49,3 @@ services:
         value: https://aegis-eureka.onrender.com/eureka/
       - key: JWT_SECRET
         sync: false
-
-databases:
-  - name: aegis-incident-db
-    plan: free
-    region: singapore
-    databaseName: aegis_incident
-    user: aegis_user
