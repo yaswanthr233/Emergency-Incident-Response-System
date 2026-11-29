@@ -1,3 +1,4 @@
+
 package com.klu.security;
 
 import java.io.IOException;
@@ -28,38 +29,64 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         this.jwtService = jwtService;
     }
 
+    // Skip JWT authentication for actuator endpoints
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        return request.getServletPath().startsWith("/actuator/");
+    }
+
     @Override
     protected void doFilterInternal(
             HttpServletRequest request,
             HttpServletResponse response,
-            FilterChain filterChain) throws ServletException, IOException {
+            FilterChain filterChain)
+            throws ServletException, IOException {
 
         String authHeader = request.getHeader(HttpHeaders.AUTHORIZATION);
+
+        // Continue without authentication when no Bearer token is supplied
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             filterChain.doFilter(request, response);
             return;
         }
 
         String token = authHeader.substring(7).trim();
-        if (!token.isEmpty() && SecurityContextHolder.getContext().getAuthentication() == null) {
+
+        if (!token.isEmpty()
+                && SecurityContextHolder.getContext().getAuthentication() == null) {
+
             try {
                 if (jwtService.isTokenValid(token)) {
+
                     Claims claims = jwtService.extractClaims(token);
+
                     String email = claims.getSubject();
                     String role = claims.get("role", String.class);
+
                     if (role == null || role.isBlank()) {
                         role = "USER";
                     }
 
-                    UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(
-                            email,
-                            null,
-                            List.of(new SimpleGrantedAuthority("ROLE_" + role.toUpperCase()))
+                    UsernamePasswordAuthenticationToken authentication =
+                            new UsernamePasswordAuthenticationToken(
+                                    email,
+                                    null,
+                                    List.of(
+                                            new SimpleGrantedAuthority(
+                                                    "ROLE_" + role.toUpperCase()
+                                            )
+                                    )
+                            );
+
+                    authentication.setDetails(
+                            new WebAuthenticationDetailsSource()
+                                    .buildDetails(request)
                     );
-                    auth.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-                    SecurityContextHolder.getContext().setAuthentication(auth);
+
+                    SecurityContextHolder.getContext()
+                            .setAuthentication(authentication);
                 }
-            } catch (Exception ignored) {
+            } catch (Exception exception) {
                 SecurityContextHolder.clearContext();
             }
         }
